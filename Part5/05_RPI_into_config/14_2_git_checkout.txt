@@ -1,0 +1,9 @@
+If you encounter any build errors, please try following steps
+
+git clone https://github.com/mozcelikors/rpi5_yocto_udemy
+cd rpi5_yocto_udemy
+git checkout yd17        <----- Replace yd17 tag if needed
+rm -rf meta-openembedded
+git clone git://git.openembedded.org/meta-openembedded -b scarthgap
+. oe-init-build-env
+bitbake core-image-minimal

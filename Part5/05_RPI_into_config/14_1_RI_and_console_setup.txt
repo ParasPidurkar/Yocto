@@ -1,0 +1,15 @@
+Hi dear friends,
+In order to get the source code for any video, please execute following command:
+
+git clone https://github.com/mozcelikors/rpi5_yocto_udemy.git
+git checkout yd<LectureNumber>
+
+Replace <LectureNumber> with the overall Lecture Number.
+
+All tags can be accessed from following link:
+
+https://github.com/mozcelikors/rpi5_yocto_udemy/tags
+
+Thank you very much for your interest!
+Cheers,
+Mustafa Ozcelikors
