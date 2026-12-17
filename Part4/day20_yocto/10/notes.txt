@@ -1,0 +1,2 @@
+To see which kernel is used, dry-run BitBake:
+$ bitbake -vn virtual/kernel

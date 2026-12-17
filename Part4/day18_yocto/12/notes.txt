@@ -1,0 +1,23 @@
+bitbake-dumpsig
+------------------
+
+Checksums can be examined using the bitbake-dumpsig command
+
+$ bitbake-dumpsig
+
+$ bitbake-dumpsig -t myhello compile
+
+This command returns the signature data in a readable format that allows you to examine the inputs used when the OpenEmbedded build system generates signatures
+
+For example, using bitbake-dumpsigs allows you to examine the do_compile task's “sigdata” for a C application
+
+Running the command also reveals that the “CC” variable is part of the inputs that are hashed. Any changes to this variable would invalidate the stamp and cause the do_compile task to run.
+
+Try modifying C Program and check signatures again
+
+Signature data can be generated with:
+
+$ bitbake -S none myhello
+
+
+

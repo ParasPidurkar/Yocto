@@ -1,0 +1,6 @@
+BB_NO_NETWORK
+---------------
+
+BB_NO_NETWORK = "1" in local.conf
+
+When this is set, bitbake will not try to access the network.

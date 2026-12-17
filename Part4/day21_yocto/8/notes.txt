@@ -1,0 +1,11 @@
+diffconfig
+------------
+
+Bitbake provides a wrapper around the diffconfig kernel script
+
+$ bitbake -c diffconfig virtual/kernel
+
+        This generates a delta set of .config settings against the "baseline"
+
+It creates a config fragment
+

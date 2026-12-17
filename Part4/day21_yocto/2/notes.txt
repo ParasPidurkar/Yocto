@@ -1,0 +1,16 @@
+Modifying an existing recipe
+------------------------------
+
+In many cases, you can customize an existing linux-yocto recipe to meet the needs of your project.
+
+Each release of the Yocto Project provides a few Linux kernel recipes from which you can choose
+
+These are located in the Source Directory in meta/recipes-kernel/linux.
+
+Modifying an existing recipe can consist of the following:
+
+        Creating the append file
+
+        Applying patches
+
+        Changing the configuration

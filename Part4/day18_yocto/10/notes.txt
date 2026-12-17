@@ -1,0 +1,20 @@
+How setscene works
+------------------
+
+BitBake runs in two phases.
+
+	a) setscene stage
+
+	b) actual build
+
+1) BitBake first calls the function defined by the BB_HASHCHECK_FUNCTION variable with a list of tasks and corresponding hashes it wants to build.
+
+$ bitbake -e | grep BB_HASHCHECK
+
+2) This function is designed to be fast and returns a list of the tasks for which it believes in can obtain artifacts.
+
+3) Next, for each of the tasks that were returned as possibilities, BitBake executes a setscene version of the task that the possible artifact covers.
+
+4) The setscene version of the task executes and provides the necessary artifacts returning either success or failure.
+
+5) After all the setscene tasks have executed, BitBake calls the remaining tasks which have no artifacts

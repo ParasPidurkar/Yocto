@@ -1,0 +1,2 @@
+What happens when there are two recipe with the same name and you say bitbake <target>?
+---------------------------------------------------------------------------------------

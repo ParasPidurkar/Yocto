@@ -1,0 +1,6 @@
+savedefconfig
+---------------
+
+$ bitbake -c savedefconfig virtual/kernel -vDDD
+
+When invoked by the user, creates a defconfig file that can be used instead of the default defconfig

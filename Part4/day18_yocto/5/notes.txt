@@ -1,0 +1,26 @@
+Tasks
+----------
+
+As a Yocto developer, we tend to think in terms of recipes, but BitBake’s fundamental unit of work is a task
+
+BitBake works on a "per-task" basis rather than a "per-recipe" basis to determine what parts of the system need to be built
+
+What is a task?
+----------------
+
+A task is a shell or Python script that gets executed to accomplish something, usually generating some form of output
+
+Eg. do_install, do_package
+
+Often a task depends on the output from some other task and BitBake offers mechanisms for specifying these dependencies
+
+BitBake will execute the tasks with as much parallelism as possible while maintaining dependency order.
+
+What's the benefit of per-task over per-recipe approach?
+---------------------------------------------------------
+
+Consider a case where IPK packaging backend enabled and then switching to DEB. do_install and do_package task o/ps are still valid.
+
+With per-recipe approach, you would have to invalidate the whole build and rerun it.
+
+Rerunning everything is not the best solution.

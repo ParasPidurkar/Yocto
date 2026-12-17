@@ -1,0 +1,11 @@
+COMPATIBLE_HOST
+----------------
+
+You can use this variable to stop recipes from being built for classes of systems with which the recipes are not compatible.
+
+The variable also helps to increase parsing speed since the build system skips parsing recipes not compatible with the current system.
+
+Try:
+----------
+
+COMPATIBLE_HOST = "qemuarm" in myhello

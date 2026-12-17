@@ -1,0 +1,29 @@
+Providers
+------------
+
+What happens when you say bitbake <target>?
+--------------------------------------------
+
+1. Bitbake parses all the recipes
+2. Bitbake looks through the PROVIDES list for each of the recipe
+3. When the target matches PROVIDES list, it will build that recipe
+
+What is PROVIDES list?
+----------------------
+
+A PROVIDES list is the list of names by which the recipe can be known.
+
+By default, the PN is added automatically into the PROVIDES list.
+
+$ bitbake -e myhello | grep ^PROVIDES=
+
+What's the benefit of recipe adding names to PROVIDES list?
+-----------------------------------------------------------
+
+When a recipe uses PROVIDES, that recipe's functionality can be found under an alternative name or names other than the implicit PN name
+
+Eg. suppose a recipe named keyboard_1.0.bb contained the following:
+
+     PROVIDES += "fullkeyboard"
+
+The PROVIDES list for this recipe becomes "keyboard", which is implicit, and "fullkeyboard", which is explicit.

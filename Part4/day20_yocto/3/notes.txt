@@ -1,0 +1,16 @@
+Try
+--------
+
+Booting lwl-image and verify the kernel image
+
+Question
+----------
+
+What is the command to check kernel version?
+
+Try
+--------
+
+Find out the recipe of kernel?
+
+$ bitbake -e lwl-image | grep PREFERRED_PROVIDER_virtual/kernel

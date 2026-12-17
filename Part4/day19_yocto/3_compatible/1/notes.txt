@@ -1,0 +1,9 @@
+Compatibility
+----------------
+
+A recipe is considered incompatible with the currently configured machine when either or both 
+	COMPATIBLE_MACHINE variable and 
+	COMPATIBLE_HOST variables 
+
+specify compatibility with a machine other than that of the current machine or host.
+

@@ -1,0 +1,6 @@
+LINUX_VERSION_EXTENSION
+------------------------
+
+A string extension compiled into the version string of the Linux kernel built with the OpenEmbedded build system
+
+Defining this variable essentially sets the Linux kernel configuration item CONFIG_LOCALVERSION, which is visible through the uname command. 

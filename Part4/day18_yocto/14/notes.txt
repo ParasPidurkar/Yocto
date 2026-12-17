@@ -1,0 +1,10 @@
+SSTATE_DIR
+----------
+
+You can control the location of the shared state directory through the SSTATE_DIR variable.
+
+You can reuse the directory for multiple builds or move the directory to another location.
+
+$ bitbake -e | grep ^SSTATE_DIR=
+
+

@@ -1,0 +1,23 @@
+COMPATIBLE_MACHINE
+-----------------
+
+A list of the machines supported by your new recipe.
+
+This variable in the example recipe is set by default to a regular expression that matches only the empty string, "(^$)"
+
+$ bitbake -e myhello | grep ^COMPATIBLE_MACHINE=
+
+You can use the variable to stop recipes from being built for machines with which the recipes are not compatible.
+
+Stopping these builds is particularly useful with kernels.
+
+For example, to support the qemux86 and qemux86-64 machines, use the following form:
+
+     COMPATIBLE_MACHINE = "qemux86|qemux86-64"
+
+Try:
+-------
+
+Modify myhello recipe to support only qemuarm
+
+COMPATIBLE_MACHINE = "qemuarm"

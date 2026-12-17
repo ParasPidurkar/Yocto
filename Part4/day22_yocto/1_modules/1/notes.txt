@@ -1,0 +1,28 @@
+Recipe for Out-Of-Tree Modules
+-------------------------------
+
+For modules that are build outside of kernel source tree, a new recipe need to be written.
+
+This recipe should inherit module bbclass
+
+One example of an external kernel module is available inside the meta-skeleton layer in the recipes-kernel/hello-mod layer
+
+$ ls poky/meta-skeleton/recipes-kernel/hello-mod
+
+Steps for Adding your out-of-tree modules
+-----------------------------------------
+
+1. Copy this recipe to your layer and give it a meaningful name (e.g. lwlmodule_1.0.bb)
+
+2. create a new directory named files where you can store any
+        source files,
+        patches, or
+        other files
+        necessary for building the module that do not come with the sources.
+
+3.Update the recipe as needed for the module. Typically, you will need to set the following variables
+        DESCRIPTION
+        LICENSE
+        SRC_URI
+        PV
+

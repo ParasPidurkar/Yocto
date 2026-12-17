@@ -1,0 +1,18 @@
+Yocto Kernel Development
+---------------------------
+
+When you are doing development with kernel, you need the following:
+
+        Kernel Source
+
+        Kernel Config (.config)
+
+        Patches (If Any)
+
+Each Yocto Project release has a set of Yocto Linux kernel recipes (linux-yocto)
+
+Each release of the Yocto Project, roughly every six months, includes two or three versions of the Linux kernel with a broad range of hardware support.
+
+
+
+

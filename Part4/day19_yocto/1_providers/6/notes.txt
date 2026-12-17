@@ -1,0 +1,27 @@
+PREFERRED_PROVIDER
+---------------------
+
+The PROVIDES list is only part of the solution for figuring out a target's recipes.
+
+Because targets might have multiple providers, BitBake needs to prioritize providers by determining provider preferences.
+
+PREFERRED_PROVIDER Determines which recipe should be given preference when multiple recipes provide the same item
+
+A common example in which a target has multiple providers is "virtual/kernel", which is on the PROVIDES list for each kernel recipe
+
+Each machine often selects the best kernel provider by using a line similar to the following in the machine configuration file:
+
+     PREFERRED_PROVIDER_virtual/kernel = "linux-yocto"
+
+
+Try
+----------
+
+Add 'PROVIDES = "mylwl"' to mygit recipe
+
+$ bitbake mylwl
+
+You will get message "Consider defining a PREFERRED_PROVIDER entry to match mylwl"
+
+PREFERRED_PROVIDER_mylwl = "myhello"
+

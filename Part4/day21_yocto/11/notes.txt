@@ -1,0 +1,15 @@
+Using an "In-Tree" defconfig file
+-------------------------------------
+
+By default, the OpenEmbedded build system looks for defconfig files in the layer used for Metadata, which is "out-of-tree", and then configures them using the following:
+
+     SRC_URI += "file://defconfig"
+
+To specify an "in-tree" defconfig file, use the following statement form:
+
+     KBUILD_DEFCONFIG_KMACHINE ?= defconfig_file
+
+Here is an example that assigns the KBUILD_DEFCONFIG variable based on "raspberrypi2" and provides the path to the "in-tree" defconfig file to be used for a Raspberry Pi 2, which is based on the Broadcom 2708/2709 chipset:
+
+     KBUILD_DEFCONFIG_raspberrypi2 ?= "bcm2709_defconfig"
+

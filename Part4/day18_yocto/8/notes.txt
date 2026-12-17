@@ -1,0 +1,18 @@
+SetScene
+------------
+
+Bitbake supports skipping tasks if prebuilt objects are available
+
+What is Setscene?
+-------------------
+
+The setscene process enables BitBake to handle "pre-built" artifacts.
+
+The ability to handle and reuse these artifacts allows BitBake the luxury of not having to build something from scratch every time
+
+BitBake needs to have reliable data indicating whether or not an artifact is compatible.
+
+Signatures, provide an ideal way of representing whether an artifact is compatible.
+
+If a signature is the same, an object can be reused.
+

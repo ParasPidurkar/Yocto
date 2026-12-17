@@ -1,0 +1,1 @@
+How does bitbake myhello picks up myhello_0.1.bb recipe?

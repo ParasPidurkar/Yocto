@@ -1,0 +1,28 @@
+MACHINE_ESSENTIAL_EXTRA_RRECOMMENDS
+------------------------------------
+
+A list of recommended machine-specific packages to install as part of the image being built.
+
+The build process does not depend on these packages being present.
+
+However, because this is a "machine-essential" variable, the list of packages are essential for the machine to boot.
+
+The impact of this variable affects images based on packagegroup-core-boot, including the core-image-minimal image
+
+Example:
+----------
+
+Consider an example where you have a custom kernel where a specific touchscreen driver is required for the machine to be usable.
+
+However, the driver can be built as a module or into the kernel depending on the kernel configuration.
+
+If the driver is built as a module, you want it to be installed.
+
+But, when the driver is built into the kernel, you still want the build to succeed.
+
+This variable sets up a "recommends" relationship so that in the latter case, the build will not fail due to the missing package
+
+To accomplish this, assuming the package for the module was called kernel-module-ab123, you would use the following in the machine's .conf configuration file:
+
+     MACHINE_ESSENTIAL_EXTRA_RRECOMMENDS += "kernel-module-ab123"
+

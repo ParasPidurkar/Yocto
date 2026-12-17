@@ -1,0 +1,21 @@
+PREFERRED_VERSION
+-------------------
+
+If there are multiple versions of recipes available, this variable determines which recipe should be given preference
+
+You must always suffix the variable with the PN you want to select, and you should set PV accordingly for precedence.
+
+The PREFERRED_VERSION variable supports limited wildcard use through the "%" character.
+
+You can use the character to match any number of characters, which can be useful when specifying versions that contain long revision numbers that potentially change.
+
+Here are two examples:
+
+     PREFERRED_VERSION_python = "2.7.3"
+     PREFERRED_VERSION_linux-yocto = "4.12%"
+
+Try
+-----------
+
+Copy myhello_0.1.bb to myhello_0.2.bb
+$ bitbake myhello

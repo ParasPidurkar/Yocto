@@ -1,0 +1,23 @@
+Makefile for Out-of-Tree Modules
+---------------------------------
+
+You need to make some modifications in Makefile for module to build.
+
+For example, a typical module Makefile looks much like the one provided with the hello-mod template:
+
+     obj-m := hello.o
+
+     SRC := $(shell pwd)
+
+     all:
+         $(MAKE) -C $(KERNEL_SRC) M=$(SRC)
+
+     modules_install:
+         $(MAKE) -C $(KERNEL_SRC) M=$(SRC) modules_install
+
+Important Point:
+---------------
+
+The module class sets this variable and the KERNEL_PATH variable to ${STAGING_KERNEL_DIR} with the necessary Linux kernel build information to build modules
+
+If your module Makefile uses a different variable, you might want to override the do_compile step, or create a patch to the Makefile to work with the more typical KERNEL_SRC or KERNEL_PATH variables

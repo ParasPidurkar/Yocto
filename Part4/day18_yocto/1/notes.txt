@@ -1,0 +1,20 @@
+Basics
+---------
+
+What is clean build?
+-----------------------
+	Clean build is building codebase from scratch.
+
+	Advantage - It ensures that all parts are built fresh and no possibility of stale data exists that can cause problems
+	
+	Disadvantage - Building from scratch takes much longer as it generally means rebuilding things that do not necessarily need to be rebuilt
+	
+
+What is incremental build?
+-----------------------------
+	Incremental build is a way of:
+		1. Identifying things that do not necessarily need to be rebuilt
+		2. Building only those things which have been modified since last successful build
+		
+	Advantage - It takes very less time
+

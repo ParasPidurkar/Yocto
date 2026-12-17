@@ -1,0 +1,21 @@
+Adding Module in your Image
+-----------------------------
+
+To add kernel modules to install in the root file system, we need to add a dependency to the root file system
+
+Use one of the below variables in your machine configuration file
+
+Dependencies which are essential to boot:
+
+	MACHINE_ESSENTIAL_EXTRA_RDEPENDS : build will fail if they can't be found
+
+	MACHINE_ESSENTIAL_EXTRA_RRECOMMENDS : build will not fail if they can't be found
+
+Dependencies that are not essential to boot:
+
+	MACHINE_EXTRA_RDEPENDS : build will fail if they can't be found
+
+	MACHINE_EXTRA_RRECOMMENDS : build will not fal if they can't be found
+
+Ex:      MACHINE_EXTRA_RRECOMMENDS += "kernel-module-mymodule"
+

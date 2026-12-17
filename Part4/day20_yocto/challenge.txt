@@ -1,0 +1,4 @@
+Challenge
+------------
+
+Create a patch where the first kernel msg will be "My Image is starting"

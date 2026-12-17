@@ -1,0 +1,10 @@
+Selecting Yocto Linux Kernel recipe?
+------------------------------------
+
+All kernel recipes provides virtual target (virtual/kernel)
+
+PROVIDES += "virtual/kernel"
+
+$ bitbake virtual/kernel
+
+PREFERRED_VERSION_linux-yocto ?= "4.19%"

@@ -1,0 +1,20 @@
+Package Groups
+----------------
+
+You can create multiple packagegroups in a single package group recipe
+
+All of the packagegroups that need to be created are added to the PACKAGES variable:
+
+PACKAGES = "PG1 PG2"
+
+Packages required for runtime are added to the RDEPENDS_<pacagroupname> conditional override:
+
+RDEPENDS_PG1 = "P1 P2 … PN"
+RDEPENDS_PG2 = "P1 P2 … PN"
+
+Similarly, we can add RRECOMMENDS_<packagroupname> conditional override to RRECOMMENDS packages:
+
+RRECOMMENDS_PG1 = "P1 P2 … PN"
+RRECOMMENDS_PG2 = "P1 P2 … PN"
+
+To build with either of these packagegroups, we need to add the packagegroup to IMAGE_INSTALL in the image's bbappend file.

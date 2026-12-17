@@ -1,0 +1,24 @@
+Image Customization
+--------------------
+
+Packages can be selectively added to images by appending to IMAGE_INSTALL variable
+
+This technique is useful when you have only one image and few packages.
+
+Consider when you have lot of packages, and you want to use this packages into multiple images.
+
+In such cases, we will be performing duplications, which are certainly not clean.
+
+Solution: Package Groups
+--------
+
+What is Package Groups?
+-----------------------
+
+	Package groups are a way to group packages by functionality or common purpose
+
+	A specialized recipe
+
+	Groups the output packages of several recipes into one package
+
+	This package groups can be selectively added into images recipes

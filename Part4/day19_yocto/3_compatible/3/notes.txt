@@ -1,0 +1,21 @@
+Build for selected architectures only
+---------------------------------------
+
+To enable specific architectures and disallow all others:
+
+        COMPATIBLE_MACHINE = "(-)"
+        COMPATIBLE_MACHINE_x86 = "(.*)"
+        COMPATIBLE_MACHINE_x86-64 = "(.*)"
+        COMPATIBLE_MACHINE_armv6 = "(.*)"
+        COMPATIBLE_MACHINE_armv7a = "(.*)"
+
+In this case we allow x86, x86-64, armv6, and armv7, but disallow all others.
+
+To allow all architectures but turn off specific ones (a sort of "INCOMPATIBLE_MACHINE", if you will...):
+
+        COMPATIBLE_MACHINE_armv4 = "(!.*armv4).*"
+        COMPATIBLE_MACHINE_armv5 = "(!.*armv5).*"
+        COMPATIBLE_MACHINE_mips64 = "(!.*mips64).*"
+
+Here armv4, armv5, and mips64 are not allowed, but by default anything else is.
+

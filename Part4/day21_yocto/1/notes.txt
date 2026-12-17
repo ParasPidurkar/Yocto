@@ -1,0 +1,26 @@
+Yocto Linux Kernel Recipes
+--------------------------
+
+Each Yocto Project release has a set of Yocto Linux kernel recipes
+
+linux-yocto Linux kernel recipes are tested with all 
+	the emulated targets,
+	the core hardware BSPs, and 
+	some vendor layers.
+
+The Yocto Project also provides a powerful set of kernel tools for managing 
+	Yocto Linux kernel sources and 
+	configuration data.
+
+What's the benefit of these tools?
+------------------------------------
+
+One of the benefits of using these kernels is config management across multiple different platforms
+
+For example, you have ten of devices which uses a single kernel, but different configuration options
+
+
+
+
+
+

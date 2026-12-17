@@ -1,0 +1,25 @@
+Shared State Cache(sstate-cache)
+--------------------------------
+
+Some questions regarding incremental build supported by sstate-cache?
+
+Question1: How does pieces of the system have changed and what pieces have not changed detected?
+----------
+Answer1:
+--------
+        the build system detects changes in the "inputs" to a given task by creating a checksum (or signature) of the task's inputs.
+
+        If the checksum changes, the system assumes the inputs have changed and the task needs to be rerun
+
+Question2: How are changed pieces of software removed and replaced by sstate-cache?
+----------
+Answer2:
+--------
+        the shared state (sstate) code tracks which tasks add which output to the build process
+        This means the output from a given task can be removed, upgraded or otherwise manipulated.
+
+Question3: How are pre-built components that do not need to be rebuilt from scratch used when they are available?
+---------
+Answer3:
+--------
+        build system can fetch the sstate objects from remote locations and install them if they are deemed to be valid

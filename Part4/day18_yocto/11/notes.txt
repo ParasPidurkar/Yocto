@@ -1,0 +1,40 @@
+Stamps
+------------------
+BitBake uses checksums (or signatures) along with the setscene to determine if a task needs to be run.
+
+This signatures are present in STAMPS_DIR directory.
+
+$ bitbake -e | grep ^STAMPS_DIR=
+
+This directory holds information that BitBake uses for accounting purposes to track
+
+        what tasks have run and
+        when they have run
+
+The directory is sub-divided by architecture, package name, and version.
+
+The files in the directory are empty of data, BitBake uses the filenames and timestamps for tracking purposes.
+
+Stamp Files
+------------
+
+For each task that completes successfully, BitBake writes a stamp file into the STAMPS_DIR directory.
+
+File Name Format:
+-----------------
+
+The beginning of the stamp file's filename is determined by the STAMP variable
+
+the end of the name consists of the task's name and current input checksum.
+
+How does bitbake determine if a task is need to be rerun?
+--------------------------------------------------------
+
+BitBake checks if a stamp file with a matching input checksum exists for the task.
+
+If such a stamp file exists, the task's output is assumed to exist and still be valid.
+
+If the file does not exist, the task is rerun.
+
+
+

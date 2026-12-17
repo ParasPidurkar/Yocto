@@ -1,0 +1,30 @@
+Signature/Checksum
+------------------
+
+What is a checksum?
+-------------------
+
+a unique signature of a task's inputs
+	configuration (local.conf/distro.conf etc)
+	recipe (.bb/.bbappend/functions etc)
+	files (src_uri)
+
+Note: The Yocto and BitBake manuals tend to use the terms task hash, checksum, and signature interchangeably.
+
+Checksums are calculated on a per-task basis to minimize rebuilding unnecessarily
+
+How are checksums/signatures calculated?
+----------------------------------------
+
+Since a task is just a shell or Python script, taking the hash of the script should tell us when it changes.
+
+We also need to consider the task dependencies as they can easily affect the output of this task
+
+So task hash is combination of 
+
+	the hash of the script +
+	the hashes of all the dependencies
+
+If any input of the task change, the hash will change
+
+

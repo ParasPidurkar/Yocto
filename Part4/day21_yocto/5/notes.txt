@@ -1,0 +1,24 @@
+Configuration Change
+---------------------
+
+Two ways:
+        a) Full Configuration   - defconfig
+        b) Incremental Changes  - Configuration Fragments
+
+a) Full Configuration
+----------------------
+
+If you have a complete, working Linux kernel .config file you want to use for the configuration,
+        copy that file to the appropriate ${PN} directory in your layer's recipes-kernel/linux directory and
+        rename the copied file to "defconfig"
+
+Then, add the following lines to the linux-yocto .bbappend file in your layer
+
+        FILESEXTRAPATHS_prepend := "${THISDIR}/${PN}:"
+        SRC_URI += "file://defconfig"
+
+
+b) Incremental Changes
+------------------------
+        If you need only few changes to existing configuration, then you can use configuration fragments
+

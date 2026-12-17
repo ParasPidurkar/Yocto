@@ -1,0 +1,14 @@
+Common package groups
+---------------------
+
+▶ packagegroup-core-boot
+▶ packagegroup-core-buildessential
+▶ packagegroup-core-nfs-client
+▶ packagegroup-core-nfs-server
+▶ packagegroup-core-tools-debug
+▶ packagegroup-core-tools-profile
+
+Look into packagegroup-core-tools-debug
+
+Find out which package group lwl-image is using?
+-------------------------------------------------

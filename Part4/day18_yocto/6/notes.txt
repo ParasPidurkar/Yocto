@@ -1,0 +1,9 @@
+How does shared state cache work?
+-----------------------------------
+
+Bitbake uses 
+
+	a) Checksums (or signatures)
+	b) Setscene
+
+to determine if a task needs to be run or not

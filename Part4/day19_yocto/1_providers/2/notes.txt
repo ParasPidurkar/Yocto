@@ -1,0 +1,13 @@
+PROVIDES
+------------
+
+Try:
+--------
+
+Update PROVIDES of myhello to add 'mylwl' and perform 'bitbake mylwl'
+
+Try:
+----------
+
+$ bitbake myhello1
+

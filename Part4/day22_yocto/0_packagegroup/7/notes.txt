@@ -1,0 +1,10 @@
+RDEPENDS vs RRECOMMENDS
+-------------------------
+
+RDEPENDS is a hard, runtime dependency.
+So anything listed extends the functionality to which it applies but MUST be installed for the package to run correctly
+Build will fail, if the package is not built or recipe is not found
+
+RRECOMMENDS is a soft, runtime dependency. 
+So anything listed extends the functionality to which it applies, but is not a requirement for building.
+

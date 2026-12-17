@@ -1,0 +1,30 @@
+How setscene works?
+---------------------
+
+When BitBake is asked to build a given target
+
+	a) before building anything,  it first asks whether cached information is available for any of the targets it's building , or any of the intermediate targets.
+
+	b) If cached information is available, BitBake uses this information instead of running the main tasks.
+
+
+Setscene Tasks(do_taskname_setscene)
+-------------------------------------
+
+It is a version of the task where instead of building something, bitbake can skip to the end result and simply place a set of files into specific locations as needed.
+
+Not all tasks have a setscene variant
+
+Eg. do_patch, do_unpack do not have a setscene variant
+    do_package, do_populate_sysroot, do_deploy has a setscene variant
+
+The build system has knowledge of the relationship between these tasks and other preceding tasks.
+
+Eg
+
+if BitBake runs do_populate_sysroot_setscene for something, 
+	it does not make sense to run any of the do_fetch, do_unpack, do_patch, do_configure, do_compile, and do_install tasks
+
+if do_package needs to be run, BitBake needs to run those other tasks.
+
+

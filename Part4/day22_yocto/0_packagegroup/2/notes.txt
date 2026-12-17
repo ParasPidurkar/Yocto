@@ -1,0 +1,21 @@
+Package Groups
+---------------
+
+Where are they stored?
+-----------------------
+
+<layer-dir>/recipes-*/packagegroups/<packagegroup>.bb file
+
+Naming Convention:
+-------------------
+
+packagegroup-<name>.bb
+
+How packagegroup recipes are different from normal recipes?
+-------------------------------------------------------------
+
+	Packagegroup recipe do not build anything or create any output
+
+	It only create dependencies that trigger the build system to process the recipes of the packages the package groups reference
+
+

@@ -1,0 +1,21 @@
+Package Groups
+----------------
+
+RRECOMMENDS
+------------
+
+A list of packages that extends the usability of a package being built
+
+The package manager will automatically install the RRECOMMENDS list of packages when installing the built package.
+
+However, you can prevent listed packages from being installed by using the
+        BAD_RECOMMENDATIONS,
+        NO_RECOMMENDATIONS, and
+        PACKAGE_EXCLUDE variables.
+
+Try:
+-------
+
+Add lshw utility - Recipe (lshw)
+
+lshw recipe is present in meta-openembedded/meta-oe

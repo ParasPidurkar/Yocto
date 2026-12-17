@@ -1,0 +1,53 @@
+Replicating a build offline
+-----------------------------
+
+It can be useful to take a "snapshot" of upstream sources used in a build and then use that "snapshot" later to replicate the build offline.
+
+To do so, you need to first prepare and populate your downloads directory your "snapshot" of files.
+
+Once your downloads directory is ready, you can use it at any time and from any machine to replicate your build.
+
+Follow these steps to populate your Downloads directory:
+---------------------------------------------------------
+
+1.Create a Clean Downloads Directory: 
+-------------------------------------
+
+Start with an empty downloads directory (DL_DIR).
+
+You start with an empty downloads directory by either removing the files in the existing directory
+
+or by setting DL_DIR to point to either an empty location or one that does not yet exist.
+
+2. Generate Tarballs of the Source Git Repositories
+----------------------------------------------------
+
+Edit your local.conf configuration file as follows:
+
+     DL_DIR = "/home/your-download-dir/"
+     BB_GENERATE_MIRROR_TARBALLS = "1"
+
+During the fetch process in the next step, BitBake gathers the source files and creates tarballs in the directory pointed to by DL_DIR
+
+See the BB_GENERATE_MIRROR_TARBALLS variable for more information
+
+3. Populate Your Downloads Directory Without Building
+-----------------------------------------------------------
+
+Use BitBake to fetch your sources but inhibit the build:
+
+     $ bitbake target --runonly=fetch
+
+The downloads directory (i.e. ${DL_DIR}) now has a "snapshot" of the source files in the form of tarballs, which can be used for the build.
+
+4. Optionally Remove Any Git or other SCM Subdirectories From the Downloads Directory:
+--------------------------------------------------------------------------------------
+
+If you want, you can clean up your downloads directory by removing any Git or other Source Control Management (SCM) subdirectories such as ${DL_DIR}/git2/*. 
+
+The tarballs already contain these subdirectories.
+
+Once your downloads directory has everything it needs regarding source files, you can create your "own-mirror" and build your target.
+
+Understand that you can use the files to build the target offline from any machine and at any time.
+

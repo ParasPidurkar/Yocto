@@ -1,0 +1,13 @@
+Important Point regarding offline build
+-----------------------------------------
+
+The offline build does not work if recipes attempt to find the latest version of software by setting SRCREV to ${AUTOREV}:
+
+     SRCREV = "${AUTOREV}"
+
+When a recipe sets SRCREV to ${AUTOREV}, the build system accesses the network in an attempt to determine the latest version of software from the SCM.
+
+Typically, recipes that use AUTOREV are custom or modified recipes.
+
+Recipes that reside in public repositories usually do not use AUTOREV.
+

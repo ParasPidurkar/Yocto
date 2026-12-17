@@ -1,0 +1,18 @@
+How to automatically load module on boot?
+------------------------------------------
+
+Using KERNEL_MODULE_AUTOLOAD variable
+
+KERNEL_MODULE_AUTOLOAD
+------------------------
+
+Lists kernel modules that need to be auto-loaded during boot.
+
+     KERNEL_MODULE_AUTOLOAD += "module_name1 module_name2 module_name3"
+
+Including KERNEL_MODULE_AUTOLOAD causes the OpenEmbedded build system to populate the /etc/modules-load.d/modname.conf file with the list of modules to be auto-loaded on boot
+
+The modules appear one-per-line in the file. Here is an example of the most common use case:
+
+     KERNEL_MODULE_AUTOLOAD += "module_name"
+

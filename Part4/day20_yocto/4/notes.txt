@@ -1,0 +1,18 @@
+Linux Kernel Recipes in Yocto
+--------------------------------
+
+There are basically two ways of compiling a kernel in the Yocto Project:
+
+	By using the linux-yocto recipe provided in poky
+
+	By using a fully custom kernel recipe
+
+How do we know which recipe is used?
+-------------------------------------
+
+Machine file specifies which kernel is used using PREFERRED_PROVIDER_virtual/kernel
+
+How do we know which version of recipe is used?
+-----------------------------------------------
+
+PREFERRED_VERSION_<kernel_provider>

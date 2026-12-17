@@ -1,0 +1,39 @@
+Steps to write a package group recipe
+-------------------------------------
+
+Step1: Inherit the packagegroup recipe
+
+	inherit packagegroup
+
+	packagegroup.bbclass handles the package groups and performs the correct generation of all the dev, dbg, etc. packages.
+
+Step2: Packages required for runtime are added to the RDEPENDS_<pacagroupname> conditional override:
+
+	RDEPENDS_${PN} = ""
+	
+RDEPENDS
+-----------
+Lists runtime dependencies of a package.
+
+These dependencies are other packages that must be installed in order for the package to function correctly.
+
+	
+
+Try: packagegroup-lwl
+---------------------
+
+I need the following in my recipe:
+	a) lsblk - util-linux
+	b) lspci - pciutils
+	c) lsusb - usbutils
+
+Testing
+---------
+Package group recipes can also be directly used as BitBake build targets
+
+$ bitbake packagegroup-lwl
+
+Doing so allows testing the package groups before referencing them by image builds, which simplifies debugging.
+
+
+

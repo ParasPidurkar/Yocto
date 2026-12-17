@@ -1,0 +1,27 @@
+Creating a new kernel recipe
+------------------------------
+
+The OpenEmbedded build system needs to be able to build a kernel for the machine.
+
+If you are creating a new kernel recipe, normal recipe-writing rules apply 
+
+	setting up a SRC_URI,
+
+	specify any necessary patches,
+
+	set S to point at the source code
+
+	provide a defconfig file
+
+	inherit the kernel.bbclass
+
+kernel.bbclass
+--------------
+
+The kernel class handles building Linux kernels.
+
+The class contains code to build all kernel trees. 
+
+
+
+

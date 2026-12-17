@@ -1,0 +1,25 @@
+bitbake tasks
+----------------
+
+$ bitbake -c clean <recipename>
+
+Removes all output files for a target from the do_unpack task onwards (i.e. do_unpack, do_configure, do_compile, do_install, and do_package.)
+
+Running this task does not remove the sstate cache files.
+
+$ bitbake -c cleanall <recipename>
+
+Removes all output files, shared state cache and downloaded source files for a target 
+
+$ bitbake -c cleansstate <recipename>
+
+Removes all output files and shared state cache for a target
+
+When you run the do_cleansstate task, the OpenEmbedded build system no longer uses any sstate. Consequently, building the recipe from scratch is guaranteed.
+
+Other options
+--------------
+
+--no-setscene         Do not run any setscene tasks. sstate will be ignored and everything needed, built.
+
+--setscene-only       Only run setscene tasks, don't run any real tasks.

@@ -1,0 +1,25 @@
+sstate-cache
+---------------
+
+From-scratch builds, even using server grade machines (with 40+ cores) will take just under an hour to complete.
+
+Additionally this estimate is just for minimal, stripped down images;
+
+Bigger images that bring up more than just core functionality and support things like web browsers/multimedia would take much longer (on the order of several hours).
+
+Build Performance
+------------------
+
+To illustrate how useful the sstate-cache can be:
+
+	Build, no external sstate-cache: ~1.5 Hours
+
+		time it takes to parse all of the files, execute all of the tasks.
+
+	Re-build with no changes: ~10 sec
+
+		time it takes to check all the hashsums and figure out there’s nothing to do, parsing is already cached
+	
+	Removing tmp/ and rerunning build: ~1.5 min
+
+		time it takes to restore minimum necessary build artifacts from the sstate-cache, build image, etc

@@ -1,0 +1,38 @@
+Virtual Targets
+----------------
+
+If a recipe uses PROVIDES, the additional aliases are synonyms for the recipe 
+
+aliases can be useful satisfying dependencies of other recipes during the build as specified by DEPENDS
+
+PROVIDES allow you to have virtual targets.
+
+What is Virtual Target?
+-----------------------
+
+A virtual target is a name that corresponds to some particular functionality
+
+Examples: Kernel, Bootloader, C Library
+
+Recipes that provide the functionality in question list the virtual target in PROVIDES
+
+Recipes that depend on the functionality in question can include the virtual target in DEPENDS to leave the choice of provider open
+
+Conventionally, virtual targets have names on the form "virtual/function" (e.g. "virtual/kernel").
+
+The slash is simply part of the name and has no syntactical significance.
+
+Important Point:
+--------------
+When you use a virtual provider, you do not have to "hard code" a recipe name as a build dependency
+
+You can use the DEPENDS variable to state the build is dependent on virtual/kernel for example:
+
+     DEPENDS = "virtual/kernel"
+
+During the build, the OpenEmbedded build system picks the correct recipe needed for the virtual/kernel dependency based on the PREFERRED_PROVIDER variable.
+
+
+
+
+

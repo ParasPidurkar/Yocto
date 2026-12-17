@@ -1,0 +1,11 @@
+Patching the Kernel
+-----------------------
+
+Try:
+--------
+
+Create a patch which will first print "Starting LWL Linux Kernel" during the boot
+
+Hint:
+-------
+You can use devshell for patching the kernel

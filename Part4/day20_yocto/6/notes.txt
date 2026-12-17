@@ -1,0 +1,25 @@
+CONFIG_LOCALVERSION
+---------------------
+
+This allows you to append an extra string to the end of your kernel version.
+
+This will show up when you enter a uname command, for example
+
+Bitbake provides a wrapper around the menuconfig target
+
+$ bitbake -c menuconfig virtual/kernel
+
+Note: This requires an existing configuration to start the process
+
+        To get an initial configuration, execute "bitbake -c kernel_configme virtual/kernel"
+
+This modifies the .config in the working source directory
+
+        Make sure to capture these changes as subsequent changes will overwrite your changes
+
+After executing menuconfig, which modifies the .config directly the workdir, you could use the '-C' variant for the compile step.
+
+This tells bitbake to invalidate the SSTATE cache and re-runs the task
+
+$ bitbake -C compile virtual/kernel
+

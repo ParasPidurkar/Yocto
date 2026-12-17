@@ -1,0 +1,26 @@
+Incremental build in Yocto
+--------------------------------
+The Yocto project builds everything from source.
+
+When you create a new build, only the configuration files are created.
+
+The build process then compiles everything from scratch, including the cross-compilation toolchain and some native tools important for the build
+
+This process can take a long time
+
+How is incremental build supported by Yocto?
+----------------------------------------------
+
+shared state cache
+==================
+
+Yocto project implements a shared state cache mechanism that is used for incremental builds with the aim to build only the strictly necessary components for a given change
+
+For this to work, the build system calculates a checksum of the given input data to a task
+
+If the input data changes, the task needs to be rebuilt.
+
+If all inputs remained the same, build artifacts will be copied from the sstate-cache to the destination
+
+This task as well all tasks this was dependent on, will be skipped
+

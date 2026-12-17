@@ -1,0 +1,20 @@
+Configuration Fragments
+------------------------
+
+What is Config fragments?
+-------------------------
+
+It allows you to break the kernel configuration into smaller pieces that you can apply across multiple configurations
+
+Configuration fragments only need to contain the highest level visible CONFIG options as presented by the Yocto Linux kernel menuconfig system.
+
+Advantage
+-----------
+This efficiency reduces your maintenance effort and allows you to further separate your configuration in ways that make sense for your project.
+
+For example, all your kernels might support the proc and sys filesystems, but only specific boards require sound, USB, or specific drivers
+
+The build system applies the configurations from the defconfig file before applying any subsequent configuration fragments.
+
+The final kernel configuration is a combination of the configurations in the defconfig file and any configuration fragments you provide.
+
